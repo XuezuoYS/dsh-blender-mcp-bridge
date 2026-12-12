@@ -12,7 +12,10 @@
 #        git push origin master:release --tags
 #   4. The workflow publishes the version in package.json (the tag must point
 #      at the pushed commit) and creates a GitHub release on that tag
-#      (title and tag vX.Y.Z, body "无更新日志").
+#      (title and tag vX.Y.Z). The release body comes from the bump commit:
+#      lines after the subject ("bump version x.y.z") with blank lines dropped,
+#      so a body of "- 变更 1 / - 变更 2" becomes a markdown list. A bump
+#      commit with only the subject line gets the body "无更新内容".
 #
 # A release branch push without a vX.Y.Z tag on the same commit only runs the
 # lightweight detect job; publish and release are skipped.
@@ -106,4 +109,15 @@ jobs:
             echo "release $RELEASE_TAG already exists"
             exit 0
           fi
-          gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "无更新日志"
+          # Take the bump commit's lines after the subject, drop blank lines.
+          notes="$(
+            git log -1 --format=%B \
+              | tail -n +2 \
+              | sed '/^[[:space:]]*$/d'
+          )"
+          if [ -z "$notes" ]; then
+            notes="无更新内容"
+          fi
+          echo "release notes:"
+          printf '%s\n' "$notes"
+          gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --notes "$notes"
