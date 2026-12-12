@@ -12,3 +12,6 @@ pnpm-debug.log
 *.log
 *.pid
 *.tgz
+
+# pnpm 的包年龄放行清单，安装时按需生成。
+pnpm-workspace.yaml
