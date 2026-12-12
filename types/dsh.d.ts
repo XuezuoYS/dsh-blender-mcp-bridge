@@ -17,6 +17,14 @@ declare module '@deepseek-ai/dsh-tools' {
     [key: string]: unknown
   }
 
+  /**
+   * How a tool's `execute` relates to the machine a call runs on: `'bound'`
+   * follows the call's target host, `'explicit'` takes hosts in its own
+   * arguments, `'independent'` finds its machine on its own. Omission means
+   * local-host-only.
+   */
+  export type ToolHostMode = 'bound' | 'explicit' | 'independent'
+
   /** Options accepted by `defineTool`. */
   export interface DefineToolOptions<TArgs, TValue> {
     name: string
@@ -28,6 +36,7 @@ declare module '@deepseek-ai/dsh-tools' {
     }
     execute(args: TArgs, exec: { signal: AbortSignal }): Promise<TValue> | TValue
     timeoutMs?: number
+    host?: ToolHostMode
     isConcurrencySafe?(args: TArgs): boolean
   }
 
