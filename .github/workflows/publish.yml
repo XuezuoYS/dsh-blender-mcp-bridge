@@ -20,6 +20,12 @@
 # A release branch push without a vX.Y.Z tag on the same commit only runs the
 # lightweight detect job; publish and release are skipped.
 #
+# The install step verifies the lockfile against pnpm's supply-chain policies.
+# pnpm 11 rejects packages published less than 24 hours ago unless they are
+# listed under minimumReleaseAgeExclude in pnpm-workspace.yaml, which is
+# tracked for that reason: a dependency bump to a fresh release must commit the
+# updated list, or the install fails before publishing.
+#
 # npm requires CLI 11.5.1+ for OIDC auth; Node 24 on GitHub-hosted runners
 # already ships a compatible npm.
 #

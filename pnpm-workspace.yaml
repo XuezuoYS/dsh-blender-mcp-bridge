@@ -1,0 +1,23 @@
+# pnpm 11 默认拒绝发布不满 24 小时的包（minimumReleaseAge = 1440 分钟）。
+# 本地装过新包时 pnpm 会把版本写进下面的放行清单，这样 CI 校验锁文件才不会
+# 把它们当成可疑的新包。依赖升级后再装一次包、把清单的更新一起提交即可；
+# 也可以等满 24 小时后再发布，届时对应的条目可以删掉。
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/cordis@4.2.0'
+  - '@deepseek-ai/cosmokit@1.10.0'
+  - '@deepseek-ai/dsh-agent@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-brand@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-error@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-llm@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-scope@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-session-data@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-session-projection@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-session@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-system-prompt@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-timeout@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-tools@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-typert-protocol@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-user-approval@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-util-crypto@0.3.0-rc.1'
+  - '@deepseek-ai/dsh-util-values@0.3.0-rc.1'
+  - '@deepseek-ai/schemastery@3.20.0'
