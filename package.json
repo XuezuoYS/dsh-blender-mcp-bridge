@@ -50,14 +50,14 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0",
+    "dsh": ">=0.2.1-rc.2 <0.5.0",
     "node": "^24.22.3 || >=26.13.1"
   },
   "packageManager": "pnpm@11.21.0",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
-    "@deepseek-ai/schemastery": "~3.20.0"
+    "@deepseek-ai/cordis": ">=4.2.0 <4.4.0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0",
+    "@deepseek-ai/schemastery": ">=3.20.0 <3.22.0"
   },
   "scripts": {
     "check": "tsc --noEmit -p jsconfig.json",
